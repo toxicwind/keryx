@@ -1,0 +1,31 @@
+{
+  "name": "squawk",
+  "version": "0.1.0",
+  "description": "File-based multi-agent chat. No daemon, no sockets, no HTTP — just a folder of Markdown files.",
+  "main": "relay/index.ts",
+  "module": "relay/index.ts",
+  "type": "module",
+  "bin": {
+    "squawk-relay": "relay/relay.ts",
+    "nats-bridge": "nats/bridge.ts",
+    "outbox-relay": "outbox-relay/relay.ts"
+  },
+  "scripts": {
+    "dev": "bun --hot run relay/relay.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "biome check .",
+    "fmt": "biome format . --write",
+    "build": "bun build relay/index.ts --outdir ./dist"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "bun-types": "latest",
+    "typescript": "^5.3.3",
+    "@biomejs/biome": "^1.8.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "private": true
+}
