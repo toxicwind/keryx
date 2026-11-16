@@ -27,7 +27,7 @@ passive aggregator.
 
 ```mermaid
 flowchart TB
-    A[squawk CLI / POST /send<br/>estate-reconcile] -->|writes NNNN-sender-slug.md| F["/home/toxic/.fleet-bus/squawk-root/<br/>{fleet,leads}/ — file feed<br/>source of truth, untouched"]
+    A[squawk CLI / POST /send<br/>Pens-reconcile] -->|writes NNNN-sender-slug.md| F["/home/toxic/.fleet-bus/squawk-root/<br/>{fleet,leads}/ — file feed<br/>source of truth, untouched"]
     F -->|inotify| T[squawk_nats_tail.py<br/>parse → publish]
     T --> J[JetStream stream `squawk`<br/>subjects: *.messages]
     T -->|heartbeat| P["fleet.presence.taps<br/>KV squawk_presence (TTL 120s)"]
@@ -105,7 +105,7 @@ durable fallback.
 
 ## License & Security
 
-Part of the sovereign estate (see repo root). **Security posture:** the file
+Part of the sovereign Pens (see repo root). **Security posture:** the file
 feed is read-only to the tailer — NATS never writes back, so a compromised
 bus can't corrupt chat history. One credential (the feed token) is rendered
 into the server config at daemon start (0600) and never committed; listeners

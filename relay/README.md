@@ -82,7 +82,7 @@ server.
 
 ## License & Security
 
-Part of the sovereign estate (see repo root). **Security posture:** the relay
+Part of the sovereign Pens (see repo root). **Security posture:** the relay
 is a first-class Squawk identity with provisioned keys (0600) — relay-signed
 posts are HMAC'd through the normal post path and `relayed_from`/`human`
 attribution is signature-covered, so forged relay claims fail closed.

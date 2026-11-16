@@ -108,7 +108,7 @@ relay-status                 # operational telemetry; exit 2 when stalled
 
 ## License & Security
 
-Part of the sovereign estate (see repo root). **Security posture:** the
+Part of the sovereign Pens (see repo root). **Security posture:** the
 forwarder posts through the normal signed path (HMAC, sequence lock, DAG,
 Lamport) as identity `relay` — relayed messages are attributable and
 signature-covered. Invalid-signature records are consumed and counted, never
